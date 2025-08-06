@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messages de contact{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">📬 Liste des messages reçus</h1>
+
+    {# Messages flash de succès #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% if contacts is not empty %}
+        <div class="row">
+            {% for contact in contacts %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ contact.nom }} <small class="text-muted">({{ contact.email }})</small></h5>
+                            <p class="card-text"><strong>Message :</strong><br>{{ contact.message }}</p>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    Reçu le {{ contact.dateEnvoi ? contact.dateEnvoi|date('d/m/Y à H:i') : 'N/A' }}
+                                </small>
+                            </p>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a href="{{ path('admin_contact_show', {'id': contact.id}) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye"></i> Voir
+                            </a>
+                            <form method="post" action="{{ path('admin_contact_delete', {'id': contact.id}) }}" onsubmit="return confirm('Confirmer la suppression ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ contact.id) }}">
+                                <button class="btn btn-sm btn-danger" type="submit">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Aucun message de contact trouvé.</div>
+    {% endif %}
+<a href="{{ path('admin_dashboard') }}" class="btn btn-outline-secondary mb-4 mt-3">
+    <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+</a>
+</div>
+<footer class="bg-dark text-light text-center py-1 border-top">
+  <div class="container">
+      <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,85 @@
+{# templates/admin/dashboard/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}
+
+{% endblock %}
+
+{% block body %}
+
+<div class="d-flex flex-column flex-md-row" id="wrapper">
+  <!-- Sidebar -->
+  <div class="bg-dark text-white p-3 vh-100 w-20 w-md-auto" style="width: 250px;">
+    {# logo #}
+    <div class="text-center">
+    
+      <img src="/logo_projet.jpg" class="rounded-circle border border-3 border-primary shadow" alt="Profil ISFPS" width="120" height="120">
+      <p class="mt-2 fw-bold">ISFPS Admin</p>
+    </div>
+    
+     <a href="{{ path('admin_actualite_index') }}" class="btn btn-dark text-white"> 📄 Actualite</a>
+     <a href="{{ path('app_contact_index') }}" class="btn btn-dark text-white">📬 Contacts</a>
+     <a href="{{ path('app_newsletter_index') }}" class="btn btn-dark text-white"> 👥 Newsletter</a>
+    <a href="{{ path('app_logout') }}" class="btn btn-secondary mt-4">🚪  Déconnexion</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="flex-grow-1">
+    <nav class="navbar navbar-light bg-dark px-4 justify-content-center">
+      <span class="navbar-brand h1 text-light">Tableau de bord</span>
+    </nav>
+
+    <div class="container mt-4">
+      <h3>Bienvenue, {{ app.user.email }}</h3>
+      <p>Utilisez ses boutons pour gérer les sections de site vitrine de ISFPS.</p>
+
+      <div class="row mt-5">
+        {# Actualite #}
+        <div class="col-md-4">
+          <div class="card text-bg-danger mb-3">
+            <div class="card-body">
+              <a href="{{ path('admin_actualite_index') }}" class="nav-link text-white">
+                <h3>📄 Actualités</h3> <br>
+                <h6>Nombres d'actualités :<strong> {{ nbActualites }} </strong></h6>
+                <p class="card-text">Gérez les publications et annonces.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+        {# Message des visiteurs #}
+        <div class="col-md-4">
+          <div class="card text-bg-primary mb-3">
+            <div class="card-body">
+              <a href="{{ path('app_contact_index') }}" class="nav-link text-white">
+                <h3>📬 Contacts</h3><br>
+                <h6>Nombres de message :<strong> {{ nbContacts }} </strong></h6>
+                <p class="card-text">Consultez les messages reçus et envoyés par les visiteurs du site </p>
+              </a>
+            </div>
+          </div>
+        </div>
+        {# Newsletter #}
+        <div class="col-md-4">
+          <div class="card text-bg-success mb-3">
+            <div class="card-body">
+              <a href="{{ path('app_newsletter_index') }}" class="nav-link text-white">
+                <h3 class="card-title">👥 Newsletter</h3><br>
+                <h6>Nombres d'abonnés :<strong> {{ nbNewsletters }} </strong></h6>
+                <p class="card-text">Voir les abonnés de la page.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-light text-center py-4 border-top">
+  <div class="container">
+      <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+
+
+{% endblock %}

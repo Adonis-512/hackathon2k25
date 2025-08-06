@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de l'actualité{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <!-- Boutons de navigation -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door"></i> Tableau de bord
+        </a>
+        <a href="{{ path('admin_actualite_index') }}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left-circle"></i> Retour à la liste
+        </a>
+    </div>
+
+    <!-- Contenu de l'actualité -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title">{{ actualite.titre }}</h2>
+
+            {% if actualite.image %}
+                <img src="{{ asset('uploads/actualites/' ~ actualite.image) }}"
+                     class="img-fluid my-3 rounded border"
+                     alt="{{ actualite.titre }}">
+            {% endif %}
+
+            <p class="card-text">{{ actualite.contenu|nl2br }}</p>
+
+            <!-- Bouton de modification -->
+            <a href="{{ path('admin_actualite_edit', {'id': actualite.id}) }}" class="btn btn-warning mt-3">
+                <i class="bi bi-pencil-square"></i> Modifier
+            </a>
+        </div>
+    </div>
+
+</div>
+<footer class="bg-dark text-light text-center py-1 border-top">
+  <div class="container">
+      <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+{% endblock %}

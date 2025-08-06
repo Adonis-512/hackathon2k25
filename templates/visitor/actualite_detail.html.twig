@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ actualite.titre }} - ISFPS{% endblock %}
+
+{% block body %}
+{# Nav bar et header  #}
+<<nav class="navbar navbar-expand-lg fixed-top shadow-sm" style="background-color:#0050A0;">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{ path('app_home-v') }}">
+      <img src="/logo_projet.jpg" class="rounded-circle border border-1 border-light shadow" alt="Profil ISFPS" width="140" height="130">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto fs-5"> 
+        <li class="nav-item">
+        <a class="nav-link text-light px-3" href="{{ path('app_actualites-v') }}#actualite">Actualités</a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link text-light px-3" href="#qui-sommes-nous">À propos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3" href="{{ path('app_home-v') }}#newsletters">Newsletter</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3" href="{{ path('app_contact-v') }}#contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3" href="{{ path('app_login') }}"><i class="bi bi-person-gear"></i> Admin</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container mt-5 pt-5 ">
+  <div class="card shadow-sm p-4" >
+    <h2 class="text-primary fw-bold" style="word-break: break-word;padding-top: 110px;">
+      {{ actualite.titre }}
+    </h2>
+    <p class="text-muted">{{ actualite.datePublication|date('d/m/Y') }}</p>
+    <div class="text-body" style="white-space: pre-wrap;">
+      {{ actualite.contenu|nl2br|raw }}
+    </div>
+    {% if actualite.image %}
+      <img src="{{ asset('uploads/actualites/' ~ actualite.image) }}" class="img-fluid mt-3">
+    {% endif %}
+    <a href="{{ path('app_actualites-v') }}" class="btn btn-secondary mt-3">← Retour</a>
+  </div>
+</div>
+<footer class="bg-dark text-white text-center py-4 mt-5 border-top border-light">
+  <div class="container">
+   <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Apropos index{% endblock %}
+
+{% block body %}
+    <h1>Apropos index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for apropo in apropos %}
+            <tr>
+                <td>{{ apropo.id }}</td>
+                <td>{{ apropo.titre }}</td>
+                <td>{{ apropo.description }}</td>
+                <td>
+                    <a href="{{ path('app_apropos_show', {'id': apropo.id}) }}">show</a>
+                    <a href="{{ path('app_apropos_edit', {'id': apropo.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_apropos_new') }}">Create new</a>
+{% endblock %}

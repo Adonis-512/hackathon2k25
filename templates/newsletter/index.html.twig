@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des abonnés Newsletter{% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">📧 Liste des abonnés à la newsletter</h3>
+        </div>
+        <div class="card-body">
+            {% if newsletters is not empty %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Date d'inscription</th>
+                                <th scope="col" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for newsletter in newsletters %}
+                                <tr>
+                                    <td>{{ newsletter.id }}</td>
+                                    <td>{{ newsletter.email }}</td>
+                                    <td>
+                                        {{ newsletter.dateInscription 
+                                            ? newsletter.dateInscription|date('d/m/Y H:i') 
+                                            : 'Non renseignée' }}
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{{ path('app_newsletter_show', {'id': newsletter.id}) }}" class="btn btn-sm btn-outline-primary me-1">
+                                            Voir
+                                        </a>
+
+                                        {# Bouton Modifier si activé plus tard
+                                        <a href="{{ path('app_newsletter_edit', {'id': newsletter.id}) }}" class="btn btn-sm btn-outline-warning me-1">
+                                            Modifier
+                                        </a>
+                                        #}
+
+                                        <form method="post"
+                                              action="{{ path('app_newsletter_delete', {'id': newsletter.id}) }}"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Voulez-vous vraiment supprimer cet abonné ?');">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ newsletter.id) }}">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                Supprimer
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info text-center">
+                    Aucun abonné trouvé pour le moment.
+                </div>
+            {% endif %}
+
+            <div class="text-start mt-4">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-secondary">
+                    ← Retour au tableau de bord
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="bg-dark text-light text-center py-1 border-top">
+  <div class="container">
+      <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+{% endblock %}

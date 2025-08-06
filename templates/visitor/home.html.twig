@@ -1,0 +1,376 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - ISFPS{% endblock %}
+
+{% block body %}
+{# Nav bar et header  #}
+<nav class="navbar navbar-expand-lg shadow-sm fixed-top " style="background-color:#0050A0; color:#FFFFFF; transition: top 0.4s ease-in-out;">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{ path('app_home-v') }}">
+      <img src="/logo_projet.jpg" class="rounded-circle border border-1 border-light shadow" alt="Profil ISFPS" width="140" height="130">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto fs-5"> 
+        <li class="nav-item">
+        <a class="nav-link text-light px-3" href="{{ path('app_actualites-v') }}#actualite">Actualités</a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link text-light px-3" href="#qui-sommes-nous">À propos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3" href="{{ path('app_home-v') }}#newsletters">Newsletter</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3" href="{{ path('app_contact-v') }}#contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3" href="{{ path('app_login') }}"><i class="bi bi-person-gear"></i> Admin</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="text-dark text-center py-5 mb-5">
+  <div class="container leader">
+    <h1 class="text-center mb-5 fw-bold text-dark ">Bienvenue à l’ISFPS</h1>
+    <p class="lead">L’Institut Superieur de Formation Paramedicale et Science de la Societe </p>
+<div class="slider-container">
+  <div class="slider-track">
+    <img src="FB_IMG_1751015654156.jpg" alt="pdg">
+    <img src="FB_IMG_1751015740690.jpg" alt="prom">
+    <img src="received_1782483146010469.jpeg" alt="VE">
+    <img src="received_706450042128811.jpeg" alt="happy">
+    <img src="FB_IMG_1751015316493.jpg" alt="">
+    <img src="" alt>
+  {# duplication #}
+  <img src="FB_IMG_1751015654156.jpg" alt="pdg">
+    <img src="FB_IMG_1751015740690.jpg" alt="prom">
+    <img src="received_1782483146010469.jpeg" alt="VE">
+    <img src="received_706450042128811.jpeg" alt="happy">
+    
+  </div>
+</div>
+
+</header>
+{# Qui sommes-nous??? #}
+<section id="qui-sommes-nous" class="py-5 bg-light" style=" scroll-margin-top: 200px;">
+
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold text-primary">Qui sommes-nous ?</h2>
+
+    {# Introduction #}
+    <div class="row fs-5">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title text-primary ">🎓 Introduction</h4>
+        <p class="card-text"> L’Institut Supérieur de Formation Paramédicale et des Sciences de la Société (ISFPS Leader) est une université privée située Madagascar. Officiellement reconnue par l’État, elle a pour but de former des cadres compétents et opérationnels dans des domaines variés tels que le paramédical, le droit, la gestion, l’informatique, la communication ou encore le génie civil. L’institut place l’innovation, l’éthique et la professionnalisation au cœur de son enseignement.</p>
+      </div>
+    </div>
+  </div>
+     {# Mission #}
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title text-primary">🎯 Missions:</h4>
+        <p class="card-text">
+        <ul>
+        <li>Former des professionnels qualifiés et adaptés aux besoins du marché local et international.</li>
+        <li>Promouvoir la qualité de l’enseignement supérieur à Madagascar.</li>
+        <li>Offrir des formations orientées vers la pratique et l’employabilité.</li>
+        <li>Accompagner les étudiants dans leur développement personnel et professionnel.</li>
+      </ul>
+      </p>
+      </div>
+    </div>
+  </div>
+  {# Vision #}
+  <div class="col-md-6 mt-4">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title text-primary">🔭 Vision: </h4>
+        <p class="card-text">
+        Devenir une référence nationale et régionale dans la formation supérieure professionnelle en combinant excellence académique, innovation et partenariat avec le monde socio-économique.
+      </p>
+      </div>
+    </div>
+  </div>
+  {# Atouts #}
+  <div class="col-md-6 mt-4">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title text-primary">💡 Les atouts de s'intégrer dans cette institution en tant qu'étudiant </h4>
+        <p class="card-text">
+        <ul>
+        <li >Diplômes reconnus par le ministère (MESUPRES).</li>
+        <li >Des formations pratiques et axées sur les métiers</li>
+        <li >Un accompagnement personnalisé des étudiants</li>
+        <li >Large choix de filières dans des secteurs porteurs.</li>
+      </ul>
+      </p>
+      </div>
+    </div>
+  </div>  
+  {# Valeurs #}
+  <div class="col-md-6 mt-4 ">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title text-primary">🌟 Valeurs fondamentales </h4>
+        <p class="card-text">
+        <ul>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Intégrité</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Responsabilité</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Excellence</li>
+          </ul>
+      </ul>
+      </p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center text-primary fw-bold mb-5">À propos de l’ISFPS</h2>
+
+    <div class="row g-4 fs-5">
+
+      {# Historique #}
+      <div class="col-md-6">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h5 class="card-title text-primary">📜 Historique</h5>
+            <p class="card-text">
+              L’ISFPS Leader a été fondé dans le but de répondre à la demande croissante en formations supérieures techniques et professionnelles à Madagascar, notamment dans les domaines de la santé paramédicale, des sciences sociales et de l’ingénierie. Il est né d’une volonté de former des jeunes qualifiés, capables de répondre efficacement aux besoins du marché du travail national et international.
+Depuis sa création, l’établissement s’est progressivement développé, en ouvrant plusieurs filières stratégiques et en nouant des partenariats avec des institutions publiques et privées. L’ISFPS est reconnu par le Ministère de l’Enseignement Supérieur (MESUPRES), ce qui garantit la valeur de ses diplômes.
+Grâce à une approche pédagogique axée sur la pratique professionnelle, les stages encadrés et l’encouragement à l’entrepreneuriat, l’institut est devenu une référence dans la formation paramédicale et pluridisciplinaire à Madagascar.            </p>
+          </div>
+        </div>
+      </div>
+
+      {# Objectifs #}
+      <div class="col-md-6">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h5 class="card-title text-primary">🎯 Objectifs</h5>
+            <p class="card-text">
+            <ol>
+            
+            <li>
+            <strong>Former des professionnels compétents:</strong>
+            <br>  
+   Préparer les étudiants à exercer efficacement dans les domaines paramédicaux, sociaux, techniques et scientifiques.
+            </li>
+            
+            <li><strong>Répondre aux besoins du marché du travail:</strong>
+            <br>  
+   Adapter les formations aux réalités socio-économiques de Madagascar et aux exigences du monde professionnel. 
+            </li>
+            
+            <li>
+            <strong>Promouvoir l’excellence académique et professionnelle</strong> 
+            <br>
+              Offrir un enseignement de qualité alliant théorie et pratique pour favoriser la réussite et l’innovation.
+            </li>
+            
+            <li>
+            <strong>Encourager la recherche appliquée</strong>
+            <br>
+            Stimuler la recherche dans les domaines de la santé, du social et du développement pour apporter des solutions concrètes.
+            </li>
+            </ol>
+            
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {# Filières #}
+      <div class="col-md-6">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h5 class="card-title text-primary">📚 Filières</h5>
+            <p class="card-text">
+            <ul><strong>Science de la santé : </strong>
+            <li>Infirmier</li>
+            <li>Sage-femme</li>
+            </ul>
+            
+            <ul><strong>Science de la societe : </strong>
+            <li>Droit</li>
+            <li>Informatique</li>
+            <li>Communication</li>
+            <li>Gestion et Management</li>
+            </ul>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {# Formations #}
+      <div class="col-md-6">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h5 class="card-title text-primary">🧠 Formations</h5>
+            <p class="card-text">
+              Nos formations sont dispensées par des experts, alternant cours théoriques, cas pratiques, stages en entreprise et projets professionnels réels.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {# Diplômes #}
+      <div class="col-md-12">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h5 class="card-title text-primary">🎓 Diplômes délivrés</h5>
+            <p class="card-text">
+              <h5>L’ISFPS délivre des diplômes reconnus par l’État malgache et valorisés dans le monde professionnel:</h5>
+                <ul>
+                <li>DTS (BAC+2)</li>
+                <li>Licence (BAC+3)</li>
+                <li>Master I (BAC+4)</li>
+                <li>Master II (BAc+5)</li>
+                </ul>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{# Actualites #}
+<section id="actualite">
+  <div class="container mt-5">
+    <h2 class="mb-4">📢 Nos Actualités</h2>
+
+    <div class="row" id="actualite-list">
+      {% for actualite in actualites %}
+        <div class="col-md-4 mb-4 actualite-card {% if loop.index > 3 %}hidden-card{% endif %}">
+          <div class="card h-100 shadow-sm">
+            {% if actualite.image %}
+              <img src="{{ asset('uploads/actualites/' ~ actualite.image) }}" class="card-img-top" alt="Image actualité">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ actualite.titre }}</h5>
+              <p class="card-text">{{ actualite.contenu|slice(0, 100) ~ '...' }}</p>
+              <p class="text-muted small">{{ actualite.datePublication|date('d/m/Y') }}</p>
+              <a href="{{ path('app_actualite_detail-v', {id: actualite.id}) }}" class="btn btn-outline-primary btn-sm">Lire plus</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-3">
+      <button id="voir-plus-btn" class="btn btn-primary">Voir plus d’actualités</button>
+    </div>
+  </div>
+</section>
+
+
+{# Contactez-nous,newsletter,suivez-nous #}
+<div class="container-fluid py-5" style="background-color:#0050A0; scroll-margin-top: 100px;">
+  <div class="container ">
+    <div class="row justify-content-center">
+      {# Contactez-nous #}
+      <div class="col-md-6 mb-4 fs-5" id="contact" >
+        <div class="card shadow border-0">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Contactez-nous</h4>
+          </div>
+          <div class="card-body">
+            {% for message in app.flashes('success') %}
+              <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            <form method="POST" action="{{ path('app_contact_submit-v') }}">
+              <div class="mb-3">
+                <label class="form-label">Nom</label>
+                <input type="text" name="nom" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea name="message" rows="5" class="form-control" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-outline-primary">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {# Newsletters #}
+            <div class=" col-md-4 mb-4" id="newsletters">
+        <div class="card shadow border-0">
+          <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">Inscription à la Newsletter</h5>
+          </div>
+          <div class="card-body">
+            <form action="{{ path('app_newsletter_submit-v') }}" method="POST">
+              <input type="email" name="email" class="form-control mb-2" placeholder="Votre email" required />
+              <button type="submit" class="btn btn-outline-warning w-100">S’inscrire</button>
+            </form>
+            {% for message in app.flashes('success') %}
+              <div class="alert alert-success mt-3">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+              <div class="alert alert-danger mt-3">{{ message }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {# suivez-nous #}
+      <div class="col-md-6 mb-4">
+        <div class="card shadow border-0 text-white" style="background-color:#003060;">
+          <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📢 Suivez-nous</h5>
+          </div>
+          <div class="card-body">
+            <p><i class="bi bi-facebook"></i> <a href="https://www.findglocal.com/MG/Unknown/100522731546129/ISFPS-Leader" target="_blank" class="text-white text-decoration-underline">Facebook ISFPS</a></p>
+            <p><i class="bi bi-envelope-at-fill"></i> contact@isfps.mg</p>
+            <p><i class="bi bi-telephone-fill"></i>  038 67 744 52 / 034 15 670 45</p>
+            <p><i class="bi bi-geo-alt-fill"></i> Lot II G 25 Tanjombato, Antananarivo</p>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4 mt-3">
+        <div class="card shadow border-0 text-white" style="background-color:#003060;">
+          <div class="card-header bg-dark text-white">
+            <h5 class="mb-0 ">📢 Sur la carte</h5>
+          </div>
+          <div class="">
+  <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62734.97623308152!2d47.46494424616381!3d-18.94211533612638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x21f07864544a41a1%3A0x3dd5f9ea5e71dfd9!2sISFPS%20LEADER!5e0!3m2!1sfr!2smg!4v1722341102543!5m2!1sfr!2smg" 
+  class="w-"
+  width="600" 
+  height="450" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+      
+
+<footer class="bg-dark text-white text-center py-4 mt-5 border-top border-light">
+  <div class="container">
+   <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+
+{% endblock %}

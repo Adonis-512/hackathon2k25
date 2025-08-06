@@ -1,0 +1,71 @@
+
+
+.scroll-horizontal .card {
+  flex: 0 0 auto;
+  width: 300px;
+  scroll-snap-align: start;
+}
+
+.scroll-horizontal::-webkit-scrollbar {
+  display: none;
+}
+.slider-container {
+  width: 100%;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.slider-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll-left 60s linear infinite;
+}
+
+.slider-track img {
+  width: 500px;
+  height: auto;
+  margin-right: 20px;
+  border-radius: 8px;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.hidden-card {
+  display: none;
+}
+html {
+  scroll-behavior: smooth;
+}
+#actualite,
+#contact,
+#newsletters{
+  scroll-margin-top: 200px; /* Hauteur de ton header fixe */
+}
+.leader{
+  margin-top: 15%;
+}
+/* body { */
+  /* padding-top: 150px; */
+ /* } ou selon la hauteur réelle de ta navbar */
+ .login-background {
+  background: url('/image/back.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-background::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* fondu noir */
+  z-index: -1;
+}

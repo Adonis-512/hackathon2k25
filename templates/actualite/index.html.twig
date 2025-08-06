@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des actualités{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 text-dark fw-bold">📄 Gestion des actualités</h1>
+        <a href="{{ path('admin_actualite_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Nouvelle actualité
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-uppercase small text-muted">Titre</th>
+                            <th class="text-uppercase small text-muted">Image</th>
+                            <th class="text-uppercase small text-muted text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for actualite in actualites %}
+                            <tr>
+                                <td class="fw-semibold">{{ actualite.titre }}</td>
+                                <td>
+                                    {% if actualite.image %}
+                                        <img src="{{ asset('uploads/actualites/' ~ actualite.image) }}" alt="Image" class="img-thumbnail" style="width: 80px; height: auto;">
+                                    {% else %}
+                                        <span class="text-muted fst-italic">Non définie</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ path('admin_actualite_show', {'id': actualite.id}) }}" class="btn btn-outline-secondary btn-sm me-1" title="Voir">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ path('admin_actualite_edit', {'id': actualite.id}) }}" class="btn btn-outline-primary btn-sm me-1" title="Modifier">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <form method="post" action="{{ path('admin_actualite_delete', {'id': actualite.id}) }}" class="d-inline" onsubmit="return confirm('Confirmer la suppression ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ actualite.id) }}">
+                                        <button class="btn btn-outline-danger btn-sm" title="Supprimer">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">
+                                    Aucune actualité enregistrée pour le moment.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+      <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-secondary mb-4 mt-3">
+    <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+</a>
+</div>
+<footer class="bg-dark text-light text-center py-1 border-top">
+  <div class="container">
+      <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+{% endblock %}

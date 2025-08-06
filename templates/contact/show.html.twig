@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du Contact{% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">Informations du contact reçu</h3>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <tbody>
+                    <tr>
+                        <th scope="row" style="width: 30%;">ID</th>
+                        <td>{{ contact.id }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Nom</th>
+                        <td>{{ contact.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Email</th>
+                        <td>{{ contact.email }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Message</th>
+                        <td>{{ contact.message }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Date d'envoi</th>
+                        <td>
+                            {{ contact.dateEnvoi 
+                                ? contact.dateEnvoi|date('d/m/Y à H:i') 
+                                : 'Non renseignée' 
+                            }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="text-end mt-4">
+                <a href="{{ path('admin_contact_index') }}" class="btn btn-outline-info">
+                    ← Retour à la liste des messages
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="bg-dark text-light text-center py-1 border-top">
+  <div class="container">
+      <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - ISFPS{% endblock %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-primary bg-info shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{ path('app_home-v') }}"><img src="/logo_projet.jpg" class="rounded-circle border border-1 border-light shadow" alt="Profil ISFPS" width="140" height="130"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse " id="navbarNav">
+      <ul class="navbar-nav ms-auto ">
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="{{ path('app_actualites-v') }}">Actualités</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="{{ path('app_home-v') }}#qui-sommes-nous">À propos</a>
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="{{ path('app_newsletter-v') }}">Newsletter</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="{{ path('app_contact-v') }}">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+{% endblock %}

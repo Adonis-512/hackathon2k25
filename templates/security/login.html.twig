@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+
+{% block body %}
+<div class="container mt-5" style="max-width: 420px;">
+    {% if error %}
+        <div class="alert alert-danger" role="alert" aria-live="assertive" aria-atomic="true">
+            {{ error.messageKey|trans(error.messageData, 'security') }}
+        </div>
+    {% endif %}
+
+   
+<body class="login-background">
+<img src="/logoadmin.jpeg" class="rounded-circle border border-1 border-light shadow mx-auto d-block" alt="Profil ISFPS" width="140" height="140">
+    <h1 class="h3 mb-3 fw-normal text-center text-white">Veuillez vous connecter</h1>
+
+    <form method="post" novalidate>
+        <div class="form-group mb-3 text-light">
+            <label for="inputEmail" class="form-label ">Email</label>
+            <input 
+                type="email" 
+                id="inputEmail" 
+                name="email" 
+                value="{{ last_username }}" 
+                class="form-control" 
+                autocomplete="email" 
+                required 
+                autofocus
+                aria-describedby="emailHelp"
+            >
+            <small id="emailHelp" class="form-text text-light ">Nous ne partagerons jamais votre e-mail.</small>
+        </div>
+
+        <div class="form-group mb-3 position-relative">
+    <label for="inputPassword" class="form-label text-light">Mot de passe</label>
+    <input 
+        type="password" 
+        id="inputPassword" 
+        name="password" 
+        class="form-control pe-5" 
+        autocomplete="current-password" 
+        required
+    >
+    <span 
+        class="position-absolute top-50 end-0 translate-middle-y me-3 mt-3"
+        style="cursor: pointer;" 
+        onclick="togglePassword()"
+    >
+        <i id="eyeIcon" class="fa fa-eye"></i>
+    </span>
+</div>
+
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button class="btn btn-primary w-100 btn-lg" type="submit">Se connecter</button>
+    </form>
+<footer class=" text-white text-center py-4 mt-5 border-top border-light">
+  <div class="container">
+   <p class="mb-1">© {{ "now"|date("Y") }} ISFPS - Tous droits réservés. Conçu par Team Digital Titans</p>
+  </div>
+</footer>
+
+</div>
+
+</body>
+
+    
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById("inputPassword");
+        const eyeIcon = document.getElementById("eyeIcon");
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.classList.remove("fa-eye");
+            eyeIcon.classList.add("fa-eye-slash");
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.classList.remove("fa-eye-slash");
+            eyeIcon.classList.add("fa-eye");
+        }
+    }
+</script>
+
+{% endblock %}
